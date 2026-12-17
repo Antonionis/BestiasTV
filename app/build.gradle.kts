@@ -31,7 +31,7 @@ android {
         buildConfigField("String", "BASIC_AUTH_PASS", localProperties.getProperty("BASIC_AUTH_PASS") ?: "\"\"")
 
         ndk {
-            abiFilters += listOf("arm64-v8a", "armeabi-v7a", "x86", "x86_64")
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
         }
     }
 
