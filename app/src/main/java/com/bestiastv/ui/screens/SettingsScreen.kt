@@ -404,19 +404,19 @@ fun SettingsScreen(
         val appVersionName = remember {
             try {
                 val pInfo = updateContext.packageManager.getPackageInfo(updateContext.packageName, 0)
-                pInfo.versionName ?: "1.7"
+                pInfo.versionName ?: "1.1"
             } catch (_: Exception) {
-                "1.7"
+                "1.1"
             }
         }
 
         val currentReleaseNotesInfo = remember(appVersionName) {
             UpdateInfo(
                 isUpdateAvailable = false,
-                versionCode = 7,
+                versionCode = 2,
                 versionName = appVersionName,
                 apkUrl = "",
-                changelog = "• BestiasTV v$appVersionName Versión Oficial\n• Acceso Premium completo ilimitado\n• EPG BestiasTV (Guía Integrada) configurada por defecto\n• Servidor fijado a http://123123213.xyz para conexión rápida\n• Guía de programación deportiva de 3 días completa\n• Copia de seguridad y orden de categorías totalmente funcional"
+                changelog = "• BestiasTV v$appVersionName Versión Oficial\n• Acceso Premium completo ilimitado\n• Servidor fijado a http://123123213.xyz/ para conexión rápida\n• Guía de programación deportiva de 3 días completa\n• Copia de seguridad y orden de categorías totalmente funcional"
             )
         }
 

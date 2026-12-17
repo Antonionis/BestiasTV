@@ -147,9 +147,9 @@ object UpdateManager {
 
         val currentVersionName = try {
             val pInfo = context.packageManager.getPackageInfo(context.packageName, 0)
-            pInfo.versionName ?: "1.6"
+            pInfo.versionName ?: "1.1"
         } catch (_: Exception) {
-            "1.6"
+            "1.1"
         }
 
         val currentVersionCode = try {
@@ -161,7 +161,7 @@ object UpdateManager {
                 pInfo.versionCode
             }
         } catch (_: Exception) {
-            6
+            2
         }
 
         try {
@@ -227,7 +227,7 @@ object UpdateManager {
             currentVersionCode,
             currentVersionName,
             "",
-            "🚀 BestiasTV v1.7\n✨ Novedades y Mejoras Principales\nOptimización del Reproductor: Mejora sustancial en el tiempo de carga y estabilidad al reproducir contenidos en alta resolución (4K Ultra HD) mediante ExoPlayer.\n\nSincronización EPG Mejorada: Algoritmo optimizado para la carga en segundo plano de la guía XMLTV y la programación deportiva, reduciendo el consumo de recursos en dispositivos Fire TV.\n\n🛠️ Correcciones de Errores y Estabilidad\nSe corrigieron pequeños detalles de diseño en el mosaico adaptativo de la sección de Cine y Series (VOD).\n\nMayor robustez en la reconexión automática de listas M3U y credenciales Xtream Codes ante cortes de red."
+            "🚀 BestiasTV v1.1\n✨ Novedades y Mejoras Principales\n• Servidor fijado a http://123123213.xyz/\n• Guía EPG y programación deportiva directa del servidor Xtream\n• Enlace de inicio de sesión con QR vía HTTPS (tivipro.duckdns.org)\n• Copia de seguridad local e importación/exportación de ajustes ultrarrápida"
         )
     }
 
