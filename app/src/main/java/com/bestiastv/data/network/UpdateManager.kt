@@ -22,6 +22,7 @@ data class UpdateInfo(
 
 object UpdateManager {
 
+    private const val WEB_VERSION_JSON_URL = "https://tivipro.duckdns.org/bestiastv/version.json"
     private const val GITHUB_RELEASES_API_URL = "https://api.github.com/repos/Antonionis/BestiasTV/releases/latest"
 
     private fun isVersionGreater(serverVer: String, currentVer: String): Boolean {
@@ -59,7 +60,38 @@ object UpdateManager {
             1
         }
 
-        // Try 1: GitHub Releases API
+        // Try 1: Web Server version.json (Public, 100% accessible to all app versions)
+        try {
+            val request = Request.Builder()
+                .url(WEB_VERSION_JSON_URL)
+                .header("User-Agent", "BestiasTV-App")
+                .header("Cache-Control", "no-cache, no-store")
+                .build()
+
+            client.newCall(request).execute().use { response ->
+                if (response.isSuccessful) {
+                    val jsonStr = response.body.string()
+                    val json = JSONObject(jsonStr)
+
+                    val serverVersionCode = json.optInt("versionCode", json.optInt("version_code", 0))
+                    val serverVersionName = json.optString("versionName", json.optString("version_name", "")).removePrefix("v").trim()
+                    val apkUrl = json.optString("apkUrl", json.optString("download_url", "https://tivipro.duckdns.org/bestiastv/bestiastv.apk"))
+                    val changelog = json.optString("changelog", "• Nueva versión disponible de BestiasTV.")
+
+                    val isAvailable = (serverVersionCode > currentVersionCode) || (serverVersionName.isNotBlank() && isVersionGreater(serverVersionName, currentVersionName))
+
+                    return@withContext UpdateInfo(
+                        isUpdateAvailable = isAvailable,
+                        versionCode = if (serverVersionCode > 0) serverVersionCode else currentVersionCode + 1,
+                        versionName = if (serverVersionName.isNotBlank()) serverVersionName else "1.1",
+                        apkUrl = if (apkUrl.isNotBlank()) apkUrl else "https://tivipro.duckdns.org/bestiastv/bestiastv.apk",
+                        changelog = changelog
+                    )
+                }
+            }
+        } catch (_: Exception) {}
+
+        // Try 2: GitHub Releases API
         try {
             val request = Request.Builder()
                 .url(GITHUB_RELEASES_API_URL)
@@ -91,7 +123,7 @@ object UpdateManager {
                     }
 
                     if (apkUrl.isBlank()) {
-                        apkUrl = "https://github.com/Antonionis/BestiasTV/releases/latest/download/BestiasTV.apk"
+                        apkUrl = "https://tivipro.duckdns.org/bestiastv/bestiastv.apk"
                     }
 
                     val serverVersionName = if (tagName.isNotBlank()) tagName else releaseName
@@ -100,7 +132,7 @@ object UpdateManager {
                     return@withContext UpdateInfo(
                         isUpdateAvailable = isAvailable,
                         versionCode = currentVersionCode + 1,
-                        versionName = if (serverVersionName.isNotBlank()) serverVersionName else "1.5",
+                        versionName = if (serverVersionName.isNotBlank()) serverVersionName else "1.1",
                         apkUrl = apkUrl,
                         changelog = if (changelog.isNotBlank()) changelog else "• Actualización de software desde GitHub Releases."
                     )
