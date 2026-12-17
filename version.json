@@ -1,6 +1,6 @@
 {
-  "versionCode": 7,
-  "versionName": "1.7",
-  "download_url": "https://github.com/Antonionis/TiviPro/releases/download/v1.7/tivipro.apk",
-  "changelog": "🚀 TiviPro v1.7\n✨ Novedades y Mejoras Principales\nOptimización del Reproductor: Mejora sustancial en el tiempo de carga y estabilidad al reproducir contenidos en alta resolución (4K Ultra HD) mediante ExoPlayer.\n\nSincronización EPG Mejorada: Algoritmo optimizado para la carga en segundo plano de la guía XMLTV y la programación deportiva, reduciendo el consumo de recursos en dispositivos Fire TV.\n\n🛠️ Correcciones de Errores y Estabilidad\nSe corrigieron pequeños detalles de diseño en el mosaico adaptativo de la sección de Cine y Series (VOD).\n\nMayor robustez en la reconexión automática de listas M3U y credenciales Xtream Codes ante cortes de red."
+  "versionCode": 1,
+  "versionName": "1.0",
+  "download_url": "https://github.com/Antonionis/BestiasTV/releases/download/v1.0/bestiastv.apk",
+  "changelog": "🚀 BestiasTV v1.0\n✨ Versión Inicial Oficial\n• Reproductor IPTV con Guía EPG Integrada\n• Programación deportiva de 3 días sincronizada por fecha y hora\n• Copia de seguridad local y orden de categorías totalmente funcional"
 }

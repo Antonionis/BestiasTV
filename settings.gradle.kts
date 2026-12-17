@@ -22,7 +22,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "tivipro"
-include(":app")
+rootProject.name = "bestiastv"
 include(":app")
  

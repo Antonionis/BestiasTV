@@ -8,17 +8,17 @@ plugins {
 }
 
 android {
-    namespace = "com.tivipro"
+    namespace = "com.bestiastv"
     compileSdk {
         version = release(37)
     }
 
     defaultConfig {
-        applicationId = "com.tivipro"
+        applicationId = "com.bestiastv"
         minSdk = 24
         targetSdk = 37
-        versionCode = 7
-        versionName = "1.7"
+        versionCode = 1
+        versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
@@ -37,7 +37,7 @@ android {
 
     signingConfigs {
         create("release") {
-            val ksFile = rootProject.file("keystore/tivipro_release.jks")
+            val ksFile = rootProject.file("keystore/bestiastv_release.jks")
             if (ksFile.exists()) {
                 storeFile = ksFile
                 storePassword = "goaltv123"
@@ -53,7 +53,7 @@ android {
 
     buildTypes {
         release {
-            val ksFile = rootProject.file("keystore/tivipro_release.jks")
+            val ksFile = rootProject.file("keystore/bestiastv_release.jks")
             if (ksFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")
             }
@@ -65,7 +65,7 @@ android {
             )
         }
         debug {
-            val ksFile = rootProject.file("keystore/tivipro_release.jks")
+            val ksFile = rootProject.file("keystore/bestiastv_release.jks")
             if (ksFile.exists()) {
                 signingConfig = signingConfigs.getByName("release")
             }
@@ -115,7 +115,7 @@ android {
 androidComponents {
     onVariants { variant ->
         variant.outputs.forEach { output ->
-            output.outputFileName.set("tivipro.apk")
+            output.outputFileName.set("bestiastv.apk")
         }
     }
 }
@@ -123,6 +123,7 @@ androidComponents {
 dependencies {
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.appcompat)
     implementation(libs.androidx.compose.adaptive)
     implementation(libs.androidx.compose.adaptive.layout)
     implementation(libs.androidx.compose.adaptive.navigation3)
@@ -195,8 +196,8 @@ abstract class CopyApkTask : DefaultTask() {
 
 val copyDebugApk = tasks.register<CopyApkTask>("copyDebugApk") {
     dependsOn(tasks.matching { it.name == "assembleDebug" })
-    inputFile.set(layout.buildDirectory.file("outputs/apk/debug/tivipro.apk"))
-    outputFile.set(layout.projectDirectory.file("../tivipro.apk"))
+    inputFile.set(layout.buildDirectory.file("outputs/apk/debug/bestiastv.apk"))
+    outputFile.set(layout.projectDirectory.file("../bestiastv.apk"))
 }
 
 tasks.matching { it.name == "assembleDebug" }.configureEach {

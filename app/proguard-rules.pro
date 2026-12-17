@@ -1,8 +1,8 @@
-# R8 / ProGuard Optimization Rules for TiviPro
+# R8 / ProGuard Optimization Rules for BestiasTV
 
 # Keep Application, Activities & Android Components
--keep public class com.tivipro.TiviProApplication { *; }
--keep public class com.tivipro.MainActivity { *; }
+-keep public class com.bestiastv.BestiasTVApplication { *; }
+-keep public class com.bestiastv.MainActivity { *; }
 -keep public class * extends android.app.Activity
 -keep public class * extends android.app.Application
 -keep public class * extends android.app.Service
@@ -13,10 +13,10 @@
 -keep public class * extends androidx.lifecycle.ViewModel { *; }
 
 # Keep all Data Models and Network DTOs
--keep class com.tivipro.model.** { *; }
--keepclassmembers class com.tivipro.model.** { *; }
--keep class com.tivipro.data.** { *; }
--keepclassmembers class com.tivipro.data.** { *; }
+-keep class com.bestiastv.model.** { *; }
+-keepclassmembers class com.bestiastv.model.** { *; }
+-keep class com.bestiastv.data.** { *; }
+-keepclassmembers class com.bestiastv.data.** { *; }
 
 # Moshi & Retrofit
 -keep class com.squareup.moshi.** { *; }
