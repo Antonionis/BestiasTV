@@ -1,6 +1,6 @@
 {
   "versionCode": 2,
   "versionName": "1.1",
-  "download_url": "https://github.com/Antonionis/BestiasTV/releases/latest/download/bestiastv.apk",
-  "changelog": "🚀 BestiasTV v1.1\n✨ Versión Oficial\n• Reproductor IPTV con Guía EPG Integrada del Servidor\n• Programación deportiva de 3 días sincronizada por fecha y hora\n• Copia de seguridad local y orden de categorías totalmente funcional"
+  "download_url": "https://tivipro.duckdns.org/bestiastv/bestiastv.apk",
+  "changelog": "Mejoras en seguridad"
 }

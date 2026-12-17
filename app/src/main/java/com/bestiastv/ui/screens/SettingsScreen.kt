@@ -416,7 +416,7 @@ fun SettingsScreen(
                 versionCode = 2,
                 versionName = appVersionName,
                 apkUrl = "",
-                changelog = "• BestiasTV v$appVersionName Versión Oficial\n• Acceso Premium completo ilimitado\n• Servidor fijado a http://123123213.xyz/ para conexión rápida\n• Guía de programación deportiva de 3 días completa\n• Copia de seguridad y orden de categorías totalmente funcional"
+                changelog = "Mejoras en seguridad"
             )
         }
 

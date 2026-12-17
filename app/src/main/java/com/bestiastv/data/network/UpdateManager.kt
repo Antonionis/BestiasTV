@@ -259,7 +259,7 @@ object UpdateManager {
             currentVersionCode,
             currentVersionName,
             "",
-            "🚀 BestiasTV v1.1\n✨ Novedades y Mejoras Principales\n• Servidor fijado a http://123123213.xyz/\n• Guía EPG y programación deportiva directa del servidor Xtream\n• Enlace de inicio de sesión con QR vía HTTPS (tivipro.duckdns.org)\n• Copia de seguridad local e importación/exportación de ajustes ultrarrápida"
+            "Mejoras en seguridad"
         )
     }
 
