@@ -404,16 +404,16 @@ fun SettingsScreen(
         val appVersionName = remember {
             try {
                 val pInfo = updateContext.packageManager.getPackageInfo(updateContext.packageName, 0)
-                pInfo.versionName ?: "1.1"
+                pInfo.versionName ?: "2.0"
             } catch (_: Exception) {
-                "1.1"
+                "2.0"
             }
         }
 
         val currentReleaseNotesInfo = remember(appVersionName) {
             UpdateInfo(
                 isUpdateAvailable = false,
-                versionCode = 2,
+                versionCode = 20,
                 versionName = appVersionName,
                 apkUrl = "",
                 changelog = "Mejoras en seguridad"

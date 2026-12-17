@@ -82,8 +82,8 @@ object UpdateManager {
 
                     return@withContext UpdateInfo(
                         isUpdateAvailable = isAvailable,
-                        versionCode = if (serverVersionCode > 0) serverVersionCode else currentVersionCode + 1,
-                        versionName = if (serverVersionName.isNotBlank()) serverVersionName else "1.1",
+                        versionCode = if (serverVersionCode > 0) serverVersionCode else 20,
+                        versionName = if (serverVersionName.isNotBlank()) serverVersionName else "2.0",
                         apkUrl = if (apkUrl.isNotBlank()) apkUrl else "https://tivipro.duckdns.org/bestiastv/bestiastv.apk",
                         changelog = changelog
                     )
@@ -179,9 +179,9 @@ object UpdateManager {
 
         val currentVersionName = try {
             val pInfo = context.packageManager.getPackageInfo(context.packageName, 0)
-            pInfo.versionName ?: "1.1"
+            pInfo.versionName ?: "2.0"
         } catch (_: Exception) {
-            "1.1"
+            "2.0"
         }
 
         val currentVersionCode = try {
@@ -193,7 +193,7 @@ object UpdateManager {
                 pInfo.versionCode
             }
         } catch (_: Exception) {
-            2
+            20
         }
 
         try {
